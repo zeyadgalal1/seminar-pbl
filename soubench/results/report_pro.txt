@@ -1,0 +1,72 @@
+========================================================================
+   SOU BENCHMARK IMPLEMENTATION REPORT — Qwen/Qwen3-VL-2B-Instruct
+========================================================================
+Sampling Strategy : Stratified Random Sampling (seed=42, 60/file)
+Total Main Samples: 1800 (~9.9% of full 18,204 SOU benchmark)
+Base Resolution   : Max Side 1280px | Decoding: Greedy (bfloat16)
+Total Runtime     : 24.3 minutes (Main + 2 Ablation Studies)
+
+--- 1. MAIN RESULTS BY SCENARIO (95% Confidence Interval) ---
+Scenario       | Correct     | Accuracy (95% CI)    | Avg Time/Q
+----------------------------------------------------------------
+Driving        |  174/360    |  48.33% ± 5.16 %     | 0.63s
+Underwater     |  215/360    |  59.72% ± 5.07 %     | 0.14s
+Aerial         |  546/1080   |  50.56% ± 2.98 %     | 0.46s
+----------------------------------------------------------------
+OVERALL        |  935/1800   |  51.94% ± 2.31 %     | (Random = 25.00%)
+
+--- 2. RESULTS BY COGNITIVE LEVEL (Paper Hierarchy) ---
+  L1: Basic Perception              :  263/600  (43.83% ± 3.97%)
+  L2: Spatial Reasoning             :  319/600  (53.17% ± 3.99%)
+  L3: Fine-Grained Understanding    :  353/600  (58.83% ± 3.94%)
+
+--- 3. RESULTS BY INDIVIDUAL SOURCE DATASET ---
+  AI-TOD (Aerial)         :  210/360  (58.33% ± 5.09%)
+  RUOD (Underwater)       :  215/360  (59.72% ± 5.07%)
+  SODA-A (Aerial)         :  157/360  (43.61% ± 5.12%)
+  SODA-D (Driving)        :  174/360  (48.33% ± 5.16%)
+  VisDrone (Aerial)       :  179/360  (49.72% ± 5.16%)
+
+--- 4. BREAKDOWN BY SUBTASK & SCENARIO ---
+
+[Driving]
+  CategoryEnumeration             :  26/60  ( 43.3%)
+  CategoryRecognition             :  22/60  ( 36.7%)
+  ObjectCounting                  :  41/60  ( 68.3%)
+  ObjectLocation                  :  11/60  ( 18.3%)
+  PeripheralObjectIdentification  :  33/60  ( 55.0%)
+  SpecificCategoryCounting        :  41/60  ( 68.3%)
+
+[Underwater]
+  CategoryEnumeration             :  27/60  ( 45.0%)
+  CategoryRecognition             :  43/60  ( 71.7%)
+  ObjectCounting                  :  40/60  ( 66.7%)
+  ObjectLocation                  :  21/60  ( 35.0%)
+  PeripheralObjectIdentification  :  43/60  ( 71.7%)
+  SpecificCategoryCounting        :  41/60  ( 68.3%)
+
+[Aerial]
+  CategoryEnumeration             :  64/180 ( 35.6%)
+  CategoryRecognition             : 128/180 ( 71.1%)
+  ObjectCounting                  :  65/180 ( 36.1%)
+  ObjectLocation                  :  94/180 ( 52.2%)
+  PeripheralObjectIdentification  : 120/180 ( 66.7%)
+  SpecificCategoryCounting        :  75/180 ( 41.7%)
+
+--- 5. OPTION BIAS CHECK (Predicted vs. Ground-Truth Distribution) ---
+  Ground Truth : A: 466 (25.9%), B: 469 (26.1%), C: 495 (27.5%), D: 370 (20.6%)
+  Predicted    : A: 417 (23.2%), B: 358 (19.9%), C: 584 (32.4%), D: 441 (24.5%), ?: 0 (0.0%)
+
+--- 6. ABLATION 1: IMAGE RESOLUTION IMPACT ON DRIVING (SODA-D) ---
+Max Side   | Correct    | Accuracy   | Avg Time/Q
+----------------------------------------------
+640px      |  60/120    |   50.00%  | 0.18s
+1280px     |  62/120    |   51.67%  | 0.65s
+1792px     |  58/120    |   48.33%  | 2.32s
+
+--- 7. ABLATION 2: DIRECT vs. CHAIN-OF-THOUGHT PROMPTING ---
+Scenario       | Direct     | CoT        | Delta      | CoT Time/Q
+--------------------------------------------------------------
+Driving        |   40.00%  |   40.00%  |   +0.00%  | 2.64s
+Underwater     |   53.33%  |   56.67%  |   +3.33%  | 2.04s
+Aerial         |   56.67%  |   63.33%  |   +6.67%  | 2.25s

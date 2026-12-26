@@ -1,0 +1,11 @@
+venv/
+.venv/
+__pycache__/
+*ubyte*
+*.gz
+*.zip
+*.pth
+.env
+artifacts/
+data/
+ncm/ncm/
