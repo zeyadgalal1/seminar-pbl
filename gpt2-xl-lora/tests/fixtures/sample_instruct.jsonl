@@ -1,0 +1,20 @@
+{"instruction": "Name three primary colors.", "context": "", "response": "Red, yellow and blue are the traditional primary colors used in painting.", "category": "open_qa"}
+{"instruction": "Summarize the paragraph in one sentence.", "context": "The town library added a small workshop last spring. Volunteers teach people to repair lamps, toasters and bicycles, and the most popular evening is the one for fixing zippers.", "response": "The library opened a volunteer-run repair workshop that has become popular with residents.", "category": "summarization"}
+{"instruction": "What is the boiling point of water at sea level in Celsius?", "context": "", "response": "Water boils at 100 degrees Celsius at sea level.", "category": "open_qa"}
+{"instruction": "Classify each animal as a mammal or a bird: robin, otter, heron, bat.", "context": "", "response": "Robin: bird. Otter: mammal. Heron: bird. Bat: mammal.", "category": "classification"}
+{"instruction": "Using the text, say when the bridge opened.", "context": "The Millbrook footbridge was designed in 1931 and opened to walkers in 1934 after two years of delays caused by flooding.", "response": "The bridge opened in 1934.", "category": "closed_qa"}
+{"instruction": "Write a haiku about morning fog.", "input": "", "output": "Grey breath on the field\nfence posts fade into the white\na crow calls, then gone"}
+{"instruction": "Translate the sentence into French.", "input": "The cat is sleeping on the warm window sill.", "output": "Le chat dort sur le rebord chaud de la fenetre."}
+{"instruction": "Give one tip for staying focused while studying.", "input": "", "output": "Put your phone in another room so you are not tempted to check it."}
+{"instruction": "Rewrite the sentence in the passive voice.", "input": "The committee approved the new budget on Monday.", "output": "The new budget was approved by the committee on Monday."}
+{"prompt": "Explain what a prime number is.", "response": "A prime number is a whole number greater than one whose only divisors are one and itself, such as 2, 3, 5 and 7."}
+{"prompt": "Suggest a name for a small bakery.", "response": "The Rolling Pin."}
+{"prompt": "List two uses for baking soda.", "context": "Answer for someone cleaning a kitchen.", "response": "It can scrub stains off a sink, and a small bowl of it absorbs odors in the fridge."}
+{"question": "Why is the sky blue?", "answer": "Air molecules scatter short blue wavelengths of sunlight more strongly than long red ones, so blue light reaches our eyes from every direction of the sky."}
+{"question": "How many legs does a spider have?", "answer": "A spider has eight legs."}
+{"question": "Which planet is closest to the sun?", "context": "", "answer": "Mercury is the planet closest to the sun."}
+{"instruction": "  Extract the dates mentioned in the text.  ", "context": "  The festival runs from 3 June to 9 June, with a closing concert on 10 June.  ", "response": "  3 June, 9 June and 10 June.  ", "category": "information_extraction"}
+{"instruction": "Is a tomato a fruit or a vegetable?", "context": "", "response": "Botanically a tomato is a fruit, because it grows from the flower and contains seeds, but cooks usually treat it as a vegetable.", "category": "open_qa"}
+{"instruction": "Brainstorm three weekend activities that cost nothing.", "context": "", "response": "Go for a long walk in a park, borrow a board game from the library, or have a picnic with food you already have at home.", "category": "brainstorming"}
+{"instruction": "Convert the temperature to Fahrenheit.", "input": "25 degrees Celsius", "output": "25 degrees Celsius is 77 degrees Fahrenheit."}
+{"instruction": "Describe the smell of rain in a single sentence.", "context": "", "response": "Rain smells clean and earthy, like wet stone and cut grass.", "category": "creative_writing"}

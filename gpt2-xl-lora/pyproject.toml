@@ -1,0 +1,41 @@
+[project]
+name = "gpt2lora"
+version = "0.1.0"
+description = "LoRA fine-tuning of OpenAI's GPT-2 XL on an 8 GB Apple Silicon Mac, written from scratch."
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "torch>=2.4",
+    "numpy>=1.26",
+    "tiktoken>=0.7",
+    "safetensors>=0.4",
+    "requests>=2.31",
+]
+
+[project.scripts]
+gpt2lora-download = "gpt2lora.weights:main"
+gpt2lora-prepare = "gpt2lora.prepare:main"
+gpt2lora-train = "gpt2lora.train:main"
+gpt2lora-sample = "gpt2lora.sample:main"
+gpt2lora-eval = "gpt2lora.evaluate:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "transformers>=4.40",  # only for a parity test on a tiny random model; never downloads weights
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/gpt2lora"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "network: needs internet access (deselected by default; run with -m network)",
+    "mps: needs an Apple Silicon GPU",
+]
+addopts = "-m 'not network'"

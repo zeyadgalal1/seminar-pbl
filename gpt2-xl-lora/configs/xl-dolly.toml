@@ -1,0 +1,38 @@
+# LoRA fine-tune of GPT-2 XL on databricks-dolly-15k (instruction following).
+# Prepare data first:   uv run gpt2lora-prepare dolly
+# Download weights:     uv run gpt2lora-download --model gpt2-xl
+model = "gpt2-xl"
+init_from = "pretrained"
+weights_path = "weights/gpt2-xl-fp16.safetensors"
+dtype = "float16"
+grad_checkpointing = true
+
+data_dir = "data/dolly"
+block_size = 512
+
+micro_batch_size = 1
+grad_accum_steps = 16          # 8,192 tokens per optimizer step
+max_steps = 260                # ~one pass over Dolly's 2.12M training tokens (~3.2 h at 188 tok/s)
+learning_rate = 2e-4
+min_lr_ratio = 0.1
+warmup_steps = 20
+grad_clip = 1.0
+
+eval_interval = 50
+eval_iters = 10
+sample_interval = 100
+sample_instruct = true
+sample_max_new_tokens = 64
+sample_prompts = [
+    "Give three tips for staying focused while studying.",
+    "Explain what a neural network is to a ten-year-old.",
+]
+
+out_dir = "runs/xl-dolly"
+save_interval = 25
+
+[lora]
+r = 8
+alpha = 16.0
+dropout = 0.05
+targets = ["attn.c_attn", "attn.c_proj"]

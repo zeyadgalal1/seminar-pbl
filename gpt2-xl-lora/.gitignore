@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+*.egg-info/
+
+# Large / generated artifacts (never commit)
+weights/
+data/
+runs/
+*.safetensors
+*.partial
+*.bin
+*.pt
+
+# OS
+.DS_Store

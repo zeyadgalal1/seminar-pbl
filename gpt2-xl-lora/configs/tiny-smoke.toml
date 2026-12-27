@@ -1,0 +1,23 @@
+# Seconds-long end-to-end run with a tiny random model. Checks the whole pipeline.
+#   uv run gpt2lora-train --config configs/tiny-smoke.toml
+model = "tiny"
+init_from = "random"
+dtype = "float32"
+grad_checkpointing = true
+data_dir = "synthetic"
+block_size = 64
+micro_batch_size = 4
+grad_accum_steps = 2
+max_steps = 20
+learning_rate = 1e-3
+warmup_steps = 2
+eval_interval = 10
+eval_iters = 2
+sample_interval = 10
+sample_instruct = false
+sample_max_new_tokens = 16
+sample_prompts = ["Hello"]
+save_interval = 5
+resume = false
+out_dir = "runs/tiny-smoke"
+device = "cpu"
