@@ -1,0 +1,32 @@
+# LoRA fine-tune of GPT-2 XL on Tiny Shakespeare (learn a writing style).
+# Prepare data first:   uv run gpt2lora-prepare shakespeare
+model = "gpt2-xl"
+init_from = "pretrained"
+weights_path = "weights/gpt2-xl-fp16.safetensors"
+dtype = "float16"
+grad_checkpointing = true
+
+data_dir = "data/shakespeare"
+block_size = 512
+
+micro_batch_size = 1
+grad_accum_steps = 16          # 8,192 tokens per step; Tiny Shakespeare is ~340k tokens
+max_steps = 80                 # about two passes
+learning_rate = 1e-4
+warmup_steps = 8
+
+eval_interval = 20
+eval_iters = 10
+sample_interval = 40
+sample_instruct = false
+sample_max_new_tokens = 80
+sample_prompts = ["ROMEO:", "First Citizen:\nWhat news"]
+
+out_dir = "runs/xl-shakespeare"
+save_interval = 10
+
+[lora]
+r = 8
+alpha = 16.0
+dropout = 0.05
+targets = ["attn.c_attn", "attn.c_proj"]

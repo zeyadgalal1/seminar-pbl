@@ -1,0 +1,18 @@
+# Memory and speed check for GPT-2 XL + LoRA with RANDOM weights and random tokens.
+# Needs no download: run this before fetching the real weights to see if XL fits.
+#   uv run gpt2lora-train --config configs/xl-bench.toml
+model = "gpt2-xl"
+init_from = "random"
+dtype = "float16"
+grad_checkpointing = true
+data_dir = "synthetic"
+block_size = 512
+micro_batch_size = 1
+grad_accum_steps = 2
+max_steps = 4
+warmup_steps = 1
+eval_interval = 0
+sample_interval = 0
+save_interval = 0
+resume = false
+out_dir = "runs/xl-bench"
