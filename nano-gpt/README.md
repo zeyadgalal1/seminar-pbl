@@ -5,7 +5,7 @@ trained character by character on Tiny Shakespeare. 6 layers, 6 heads,
 embedding size 384, context 256, dropout 0.2, AdamW (lr 3e-4), 5,000 steps.
 
 Paper: Vaswani et al. (2017), https://arxiv.org/abs/1706.03762
-Design follows Karpathy, "Let's build GPT" (https://youtu.be/kCc8FmEb12E).
+Design follows Karpathy, "Let's build GPT" (https://youtu.be/kCc8FmEb1nY).
 
 | File | Contents |
 |---|---|
